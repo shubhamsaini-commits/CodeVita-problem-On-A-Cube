@@ -48,3 +48,49 @@ for i in range(0 , N):
 	j += 3
 ```
 
+> <img src="/cube.png" width="400" style= "border: 1px solid #000" >
+
+now we create a function which takes point as an argument and tells us that on which face the points is lying 
+
+```
+#i assumed the cube to be placed as shown in the figure above
+
+def check_face(point):
+	x , y , z = point 
+	if z == 10:
+		return "top"
+	elif z == 0:
+		return "bottom"
+	elif x == 10:
+		return "right"
+	elif x == 0:
+		return "left"
+	elif y == 10:
+		return "back"
+	elif y == 0:
+		return "front"
+
+
+#function to calculate the distance between two points a and b 
+def distance_formula(A , B):
+	x1 , y1 , z1 = A
+	x2 , y2 , z2 = B
+	return ((x2-x1)**2 + (y2-y1)**2+ (z2-z1)**2)**0.5
+
+```
+Now we need to check if two consecutive points lies on same face or not.
+if they do lie on same face then we will calculate the distance traveled by the beetle moving in an arc of 60°
+we know θ = l/r where θ is the angle subtended by the arc and r is the radius of the circle and l is the length of the arc
+l = rθ
+to calculate r we need to find the distance between these two consecutive points which are lying on the same face.
+plug in the values we get 
+
+```
+for x , point  in enumerate(points):
+	if not (x == N-1):
+		if(check_face(point) == check_face(points[x+1])):
+			distance += (math.pi*(( (point[0]-points[x+1][0])**2 + (point[1]-points[x+1][1])**2 + (point[2]-points[x+1][2])**2  )**0.5))/3
+
+```
+
+for the points lying on different faces. we need to unfold the cube and calculate the shortest distance between the points 
